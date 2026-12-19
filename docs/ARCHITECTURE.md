@@ -1,0 +1,13 @@
+# SYNWAVE-POWER architecture
+
+The design of the power supplies, DC distribution, protections and power-up order.
+
+It serves the carrier and the amplifiers. The rail map is not fixed; the software that manages power lives in SYNWAVE-CONTROL.
+
+Flow: Supplies (DC input) -> SYNWAVE-POWER (rails and protection) -> Modules (carrier and amplifier).
+
+## Today
+
+Empty design folders, a rail map with every value to be decided and a test that keeps it honest.
+
+![Architecture](../images/architecture.svg)

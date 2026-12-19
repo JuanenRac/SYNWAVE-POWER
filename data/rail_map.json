@@ -1,0 +1,28 @@
+{
+  "rails": [
+    {
+      "name": "carrier",
+      "volts": "tbd",
+      "amps": "tbd",
+      "source": "tbd"
+    },
+    {
+      "name": "converters",
+      "volts": "tbd",
+      "amps": "tbd",
+      "source": "tbd"
+    },
+    {
+      "name": "clocks",
+      "volts": "tbd",
+      "amps": "tbd",
+      "source": "tbd"
+    },
+    {
+      "name": "amplifier",
+      "volts": "tbd",
+      "amps": "tbd",
+      "source": "tbd"
+    }
+  ]
+}
