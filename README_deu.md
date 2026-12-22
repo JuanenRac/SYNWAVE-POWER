@@ -62,7 +62,7 @@ Er versorgt Trägerplatine und Verstärker. Der Schienenplan steht noch nicht fe
 
 ## 🔧 Was heute vorhanden ist
 
-Leere Entwurfsordner, ein Schienenplan mit ausschließlich offenen Werten und ein Test, der das sicherstellt.
+Leere Entwurfsordner, ein Schienenplan mit ausschließlich offenen Werten und ein Test, der das sicherstellt, dazu ein Rechnermodell von Einschaltreihenfolge und Schienengrenzen mit Platzhalterwerten und Tests.
 
 ## 📊 Projektstatus
 

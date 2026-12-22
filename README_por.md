@@ -62,7 +62,7 @@ Serve a placa de suporte e os amplificadores. O mapa de linhas de alimentação 
 
 ## 🔧 O que existe hoje
 
-Pastas de desenho vazias, um mapa de linhas com todos os valores por decidir e um teste que o garante.
+Pastas de desenho vazias, um mapa de linhas com todos os valores por decidir e um teste que o garante, mais um modelo no computador da ordem de arranque e dos limites das linhas, com valores provisórios e testes.
 
 ## 📊 Estado do projeto
 
