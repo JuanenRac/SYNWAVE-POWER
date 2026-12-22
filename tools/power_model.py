@@ -6,8 +6,8 @@
 """Model of the power-up order and the limits of the supply rails.
 
 A host model, not a design: the order, the windows and the limits come from data/sequence_model.json and none of them is an approved value; the rail
-map itself is still open. The sequencer only returns what it would command; it drives nothing. Any rail that leaves its window, goes over its current
-limit or stops reporting makes the whole supply fall to a latched fault that switches every rail off, last one first.
+map itself is still open. The sequencer only returns what it would command; it drives nothing. Any rail that goes over its current limit or over its voltage window,
+leaves its window once up or stops reporting makes the whole supply fall to a latched fault that switches every rail off, last one first.
 """
 from __future__ import annotations
 
@@ -119,14 +119,16 @@ class Sequencer:
         return self._disable_all()
 
     def _check(self, rail: Rail, reading: Reading | None) -> str:
-        """'good', 'bad' or 'waiting' for a rail that has been enabled."""
+        """'good', 'over current', 'over voltage' or 'waiting' for a rail that has been enabled."""
         if reading is None or any(math.isnan(v) for v in reading):
             return "waiting"
         volts, amps = reading
         low, high = rail.window_v
         if amps > rail.current_limit_a:
-            return "bad"
-        return "good" if low <= volts <= high else "waiting"
+            return "over current"
+        if volts > high:
+            return "over voltage"
+        return "good" if low <= volts else "waiting"
 
     def tick(self, now_ms: int, readings: dict[str, Reading | None]) -> list[Action]:
         """Advance the model to now_ms with the latest reading of every rail; returns the commands it would issue."""
@@ -147,8 +149,10 @@ class Sequencer:
                 continue
             if rail.name in self._enabled:
                 verdict = self._check(rail, readings.get(rail.name))
-                if verdict == "bad":
+                if verdict == "over current":
                     return self._fault(f"rail {rail.name} is over its current limit")
+                if verdict == "over voltage":
+                    return self._fault(f"rail {rail.name} is over its voltage window")
                 if verdict == "good":
                     self._good_at[rail.name] = now_ms
                 elif now_ms - self._enabled_at[rail.name] > rail.timeout_ms:

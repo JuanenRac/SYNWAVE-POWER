@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import power_model as pm  # noqa: E402
 
 RAW = json.loads(pm.DEFAULT_CONFIG.read_text(encoding="utf-8"))
-GOOD = {"clocks": (3.3, 0.2), "converters": (1.8, 1.0), "carrier": (5.0, 1.0), "amplifier": (48.0, 5.0)}
+GOOD = {"clocks": (3.3, 0.2), "converters": (1.8, 1.0), "carrier": (24.0, 1.0), "amplifier": (48.0, 5.0)}
 ORDER = ("clocks", "converters", "carrier", "amplifier")
 
 
@@ -147,7 +147,7 @@ class LimitValuesTest(unittest.TestCase):
 
     def test_a_not_a_number_current_alone_is_not_reporting(self):
         s = powered()
-        s.tick(300, dict(GOOD, carrier=(5.0, math.nan)))
+        s.tick(300, dict(GOOD, carrier=(24.0, math.nan)))
         self.assertEqual((s.state, s.reason), (pm.FAULT, "rail carrier stopped reporting"))
 
     def test_a_rail_that_is_not_in_the_readings_at_all_is_a_fault_once_good(self):
@@ -182,6 +182,12 @@ class StartingFailureTest(unittest.TestCase):
         self.assertEqual(s.tick(10, {"clocks": (3.0, 0.2)}), [])
         self.assertEqual(s.tick(51, {"clocks": (3.0, 0.2)}), [("disable", "clocks")])
         self.assertEqual(s.reason, "rail clocks did not come up in time")
+
+    def test_an_over_voltage_while_enabling_is_an_immediate_fault(self):
+        s = started()
+        s.tick(0, {})
+        self.assertEqual(s.tick(1, {"clocks": (3.6, 0.2)}), [("disable", "clocks")])
+        self.assertEqual((s.state, s.reason), (pm.FAULT, "rail clocks is over its voltage window"))
 
     def test_over_current_beats_a_voltage_outside_the_window(self):
         s = started()
@@ -253,7 +259,7 @@ class RequestTest(unittest.TestCase):
 
     def test_a_fault_keeps_its_reason_until_reset(self):
         s = powered()
-        s.tick(300, dict(GOOD, carrier=(5.0, 4.5)))
+        s.tick(300, dict(GOOD, carrier=(24.0, 4.5)))
         s.tick(310, dict(GOOD, clocks=(9.0, 0.2)))
         self.assertEqual(s.reason, "rail carrier is over its current limit")
         s.reset()

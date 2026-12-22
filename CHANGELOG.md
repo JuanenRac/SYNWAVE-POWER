@@ -12,10 +12,12 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- A rail over its voltage window while coming up is now an immediate latched fault; before, it was waited for until the time limit. Regression test in `tests/test_power_limits.py`, in the host model only.
 - The power model configuration now refuses a not-a-number or infinite supply limit, nominal voltage or current limit (they passed the budget check before) and an infinite delay or timeout (it ended in an unhandled error instead of a refusal).
 
 ### Changed
 
+- The power-up model takes the carrier input as 24 V (it had 5 V). The limits remain placeholders.
 - README (eight languages) and architecture page regenerated from the shared sources.
 - The name and e-mail of the author are now in the file headers and in an author section of the README in the eight languages.
 - README (eight languages): SYNWAVE-UPDATER added to the related repositories.

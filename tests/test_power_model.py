@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import power_model as pm  # noqa: E402
 
 RAW = json.loads(pm.DEFAULT_CONFIG.read_text(encoding="utf-8"))
-GOOD = {"clocks": (3.3, 0.2), "converters": (1.8, 1.0), "carrier": (5.0, 1.0), "amplifier": (48.0, 5.0)}
+GOOD = {"clocks": (3.3, 0.2), "converters": (1.8, 1.0), "carrier": (24.0, 1.0), "amplifier": (48.0, 5.0)}
 
 
 def started() -> pm.Sequencer:
@@ -42,7 +42,7 @@ class ConfigTest(unittest.TestCase):
     def test_shipped_model(self):
         c = pm.load_config()
         self.assertEqual([r.name for r in c.rails], ["clocks", "converters", "carrier", "amplifier"])
-        self.assertAlmostEqual(c.budget_w(), 3.3 + 5.4 + 20.0 + 960.0)
+        self.assertAlmostEqual(c.budget_w(), 3.3 + 5.4 + 96.0 + 960.0)
         low, high = c.rails[3].window_v
         self.assertAlmostEqual(low, 45.6)
         self.assertAlmostEqual(high, 50.4)
@@ -117,7 +117,7 @@ class SequenceTest(unittest.TestCase):
 
     def test_over_current_when_on_switches_off_last_first(self):
         s = powered()
-        bad = dict(GOOD, carrier=(5.0, 4.5))
+        bad = dict(GOOD, carrier=(24.0, 4.5))
         self.assertEqual(s.tick(300, bad), [("disable", "amplifier"), ("disable", "carrier"), ("disable", "converters"), ("disable", "clocks")])
         self.assertEqual((s.state, s.reason, s.enabled), (pm.FAULT, "rail carrier is over its current limit", ()))
 
@@ -127,6 +127,10 @@ class SequenceTest(unittest.TestCase):
             actions = s.tick(300, dict(GOOD, converters=(volts, 1.0)))
             self.assertEqual(len(actions), 4, volts)
             self.assertEqual(s.reason, "rail converters left its voltage window")
+
+    def test_the_carrier_input_of_the_model_is_24_volts(self):
+        carrier = next(r for r in pm.load_config().rails if r.name == "carrier")
+        self.assertEqual(carrier.nominal_v, 24.0)
 
     def test_just_inside_the_window_is_good(self):
         s = powered()
@@ -144,7 +148,7 @@ class SequenceTest(unittest.TestCase):
 
     def test_fault_is_latched_until_reset(self):
         s = powered()
-        s.tick(300, dict(GOOD, carrier=(5.0, 4.5)))
+        s.tick(300, dict(GOOD, carrier=(24.0, 4.5)))
         s.request_on()
         self.assertEqual((s.state, s.tick(310, GOOD)), (pm.FAULT, []))
         self.assertEqual(s.request_off(), [])
