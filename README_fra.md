@@ -62,7 +62,7 @@ Elle dessert la carte porteuse et les amplificateurs. Le plan des rails n'est pa
 
 ## 🔧 Ce qui existe aujourd'hui
 
-Des dossiers de conception vides, un plan des rails dont toutes les valeurs restent à décider et un test qui le garantit.
+Des dossiers de conception vides, un plan des rails dont toutes les valeurs restent à décider et un test qui le garantit, ainsi qu'un modèle sur ordinateur de l'ordre de mise sous tension et des limites des rails, avec des valeurs provisoires et des tests.
 
 ## 📊 État du projet
 

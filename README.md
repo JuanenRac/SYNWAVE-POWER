@@ -62,7 +62,7 @@ It serves the carrier and the amplifiers. The rail map is not fixed; the softwar
 
 ## 🔧 What is here today
 
-Empty design folders, a rail map with every value to be decided and a test that keeps it honest.
+Empty design folders, a rail map with every value to be decided and a test that keeps it honest, plus a host model of the power-up order and rail limits with placeholder values and tests.
 
 ## 📊 Project status
 

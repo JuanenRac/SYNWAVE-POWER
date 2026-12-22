@@ -62,7 +62,7 @@ Da servicio a la portadora y a los amplificadores. El mapa de raíles no está f
 
 ## 🔧 Qué hay hoy
 
-Carpetas de diseño vacías, un mapa de raíles con todos los valores por decidir y una prueba que lo mantiene así.
+Carpetas de diseño vacías, un mapa de raíles con todos los valores por decidir y una prueba que lo mantiene así, más un modelo en el ordenador del orden de encendido y los límites de los raíles con valores provisionales y pruebas.
 
 ## 📊 Estado del proyecto
 

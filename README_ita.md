@@ -62,7 +62,7 @@ Serve la scheda carrier e gli amplificatori. La mappa delle linee non è fissata
 
 ## 🔧 Cosa c'è oggi
 
-Cartelle di progetto vuote, una mappa delle linee con tutti i valori da decidere e un test che lo verifica.
+Cartelle di progetto vuote, una mappa delle linee con tutti i valori da decidere e un test che lo verifica, più un modello su computer della sequenza di accensione e dei limiti delle linee con valori provvisori e test.
 
 ## 📊 Stato del progetto
 
