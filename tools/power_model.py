@@ -55,16 +55,16 @@ def parse_config(raw: dict) -> Config:
         rails = tuple(Rail(str(r["rail"]), float(r["nominal_v"]), float(r["tolerance_pct"]), float(r["current_limit_a"]),
                            int(r["delay_ms"]), int(r["timeout_ms"])) for r in raw["sequence"])
         config = Config(float(raw["supply_limit_w"]), rails)
-    except (KeyError, TypeError, ValueError) as error:
+    except (KeyError, TypeError, ValueError, OverflowError) as error:
         raise ValueError(f"power model configuration is incomplete: {error}") from error
     if not rails:
         raise ValueError("the sequence has no rail")
     if len({r.name for r in rails}) != len(rails):
         raise ValueError("a rail appears twice in the sequence")
     for r in rails:
-        if r.nominal_v <= 0 or r.current_limit_a <= 0 or not 0 < r.tolerance_pct < 100 or r.delay_ms < 0 or r.timeout_ms <= 0:
+        if not (0 < r.nominal_v < math.inf and 0 < r.current_limit_a < math.inf and 0 < r.tolerance_pct < 100 and r.delay_ms >= 0 and r.timeout_ms > 0):
             raise ValueError(f"rail {r.name} has a limit that is not allowed")
-    if config.supply_limit_w <= 0 or config.budget_w() > config.supply_limit_w:
+    if not (0 < config.supply_limit_w < math.inf and config.budget_w() <= config.supply_limit_w):
         raise ValueError("the rails at their current limits need more than the supply can give")
     return config
 

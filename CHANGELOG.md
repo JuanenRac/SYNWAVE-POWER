@@ -8,6 +8,12 @@ All notable changes to this project are documented here.
 
 - Host model of the power-up order and the rail limits (`tools/power_model.py`): rails come up one after another with a delay and a time limit, each rail is watched against a voltage window and a current limit, and any fault switches everything off last rail first and stays latched until reset. The order and every limit are read from `data/sequence_model.json`; they are placeholders for the model, not the rail map. Tests with fixed values.
 
+- Tests of the limits and failures of the power-up model (`tests/test_power_limits.py`): readings exactly on and just beside the current and voltage limits, readings that are not numbers, timeouts at each step, faults while the next rail starts, repeated requests, and configuration files that are unusable.
+
+### Fixed
+
+- The power model configuration now refuses a not-a-number or infinite supply limit, nominal voltage or current limit (they passed the budget check before) and an infinite delay or timeout (it ended in an unhandled error instead of a refusal).
+
 ### Changed
 
 - README (eight languages) and architecture page regenerated from the shared sources.
