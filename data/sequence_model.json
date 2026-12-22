@@ -1,0 +1,10 @@
+{
+  "model": "host model of the power-up order and the limits of the rails; the values are placeholders for the model, not the rail map and not approved design values",
+  "supply_limit_w": 1200.0,
+  "sequence": [
+    {"rail": "clocks", "nominal_v": 3.3, "tolerance_pct": 5.0, "current_limit_a": 1.0, "delay_ms": 0, "timeout_ms": 50},
+    {"rail": "converters", "nominal_v": 1.8, "tolerance_pct": 5.0, "current_limit_a": 3.0, "delay_ms": 10, "timeout_ms": 50},
+    {"rail": "carrier", "nominal_v": 5.0, "tolerance_pct": 5.0, "current_limit_a": 4.0, "delay_ms": 10, "timeout_ms": 100},
+    {"rail": "amplifier", "nominal_v": 48.0, "tolerance_pct": 5.0, "current_limit_a": 20.0, "delay_ms": 100, "timeout_ms": 500}
+  ]
+}

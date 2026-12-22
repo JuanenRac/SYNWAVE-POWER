@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Host model of the power-up order and the rail limits (`tools/power_model.py`): rails come up one after another with a delay and a time limit, each rail is watched against a voltage window and a current limit, and any fault switches everything off last rail first and stays latched until reset. The order and every limit are read from `data/sequence_model.json`; they are placeholders for the model, not the rail map. Tests with fixed values.
+
 ### Changed
 
 - The name and e-mail of the author are now in the file headers and in an author section of the README in the eight languages.
