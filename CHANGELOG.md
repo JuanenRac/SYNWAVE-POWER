@@ -19,6 +19,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- README (eight languages) brought up to date from the shared sources: what is here today and the features row of the status table now say what is in the repository.
 - The rails of a unit are read from a private file outside the repository (`operating_sequencer`, or the `SYNWAVE_POWER_MODEL` variable); without it the supply never starts. `data/sequence_model.json` stays an example.
 - README (eight languages) and architecture page regenerated from the shared sources.
 - The name and e-mail of the author are now in the file headers and in an author section of the README in the eight languages.
