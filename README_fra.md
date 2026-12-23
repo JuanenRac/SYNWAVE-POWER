@@ -62,7 +62,7 @@ Elle dessert la carte porteuse et les amplificateurs. Le plan des rails n'est pa
 
 ## 🔧 Ce qui existe aujourd'hui
 
-Des dossiers de conception vides, un plan des rails dont toutes les valeurs restent à décider et un test qui le garantit, ainsi qu'un modèle sur ordinateur de l'ordre de mise sous tension et des limites des rails, avec des valeurs provisoires et des tests.
+Des dossiers de conception vides, un plan des rails dont toutes les valeurs restent à décider et un test qui le garantit, ainsi qu'un modèle sur ordinateur de l'ordre de mise sous tension et des limites des rails, avec des valeurs provisoires et des tests. Les limites d'une unité réelle sont lues dans un fichier privé ; sans lui, le modèle n'autorise aucune puissance. Il y a aussi des modèles sur ordinateur de la fenêtre d'entrée continue et de la surveillance de l'alimentation de l'amplificateur, avec des valeurs d'exemple inventées.
 
 ## 📊 État du projet
 

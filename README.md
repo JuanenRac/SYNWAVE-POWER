@@ -62,7 +62,7 @@ It serves the carrier and the amplifiers. The rail map is not fixed; the softwar
 
 ## 🔧 What is here today
 
-Empty design folders, a rail map with every value to be decided and a test that keeps it honest, plus a host model of the power-up order and rail limits with placeholder values and tests.
+Empty design folders, a rail map with every value to be decided and a test that keeps it honest, plus a host model of the power-up order and rail limits with placeholder values and tests. The limits of a real unit are read from a private file; without it the model allows no power. There are also host models of the DC input window and of the supervision of the amplifier supply, on invented example values.
 
 ## 📊 Project status
 

@@ -62,7 +62,7 @@ Er versorgt Trägerplatine und Verstärker. Der Schienenplan steht noch nicht fe
 
 ## 🔧 Was heute vorhanden ist
 
-Leere Entwurfsordner, ein Schienenplan mit ausschließlich offenen Werten und ein Test, der das sicherstellt, dazu ein Rechnermodell von Einschaltreihenfolge und Schienengrenzen mit Platzhalterwerten und Tests.
+Leere Entwurfsordner, ein Schienenplan mit ausschließlich offenen Werten und ein Test, der das sicherstellt, dazu ein Rechnermodell von Einschaltreihenfolge und Schienengrenzen mit Platzhalterwerten und Tests. Die Grenzwerte eines echten Geräts werden aus einer privaten Datei gelesen; ohne sie erlaubt das Modell keine Leistung. Dazu kommen Rechnermodelle des Gleichspannungs-Eingangsfensters und der Überwachung der Verstärkerversorgung, mit erfundenen Beispielwerten.
 
 ## 📊 Projektstatus
 
