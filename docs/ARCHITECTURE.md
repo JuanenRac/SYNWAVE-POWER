@@ -8,6 +8,6 @@ Flow: Supplies (DC input) -> SYNWAVE-POWER (rails and protection) -> Modules (ca
 
 ## Today
 
-Empty design folders, a rail map with every value to be decided and a test that keeps it honest, plus a host model of the power-up order and rail limits with placeholder values and tests.
+Empty design folders, a rail map with every value to be decided and a test that keeps it honest, plus a host model of the power-up order and rail limits with placeholder values and tests. There are also host models of the DC input window and of the supervision of the amplifier supply, on invented example values.
 
 ![Architecture](../images/architecture.svg)
