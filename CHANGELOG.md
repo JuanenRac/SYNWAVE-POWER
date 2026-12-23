@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- README (eight languages): the quick facts give the number of automated tests. The list of repositories includes SYNWAVE-IOS.
+
 ## [0.0.1] - DC input and power-up models
 
 - Repository skeleton: Design folders and a rail map with every value to be decided; test.
