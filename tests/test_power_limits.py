@@ -183,6 +183,12 @@ class StartingFailureTest(unittest.TestCase):
         self.assertEqual(s.tick(51, {"clocks": (3.0, 0.2)}), [("disable", "clocks")])
         self.assertEqual(s.reason, "rail clocks did not come up in time")
 
+    def test_an_over_voltage_while_enabling_is_an_immediate_fault(self):
+        s = started()
+        s.tick(0, {})
+        self.assertEqual(s.tick(1, {"clocks": (3.6, 0.2)}), [("disable", "clocks")])
+        self.assertEqual((s.state, s.reason), (pm.FAULT, "rail clocks is over its voltage window"))
+
     def test_over_current_beats_a_voltage_outside_the_window(self):
         s = started()
         s.tick(0, {})

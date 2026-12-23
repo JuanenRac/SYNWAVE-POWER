@@ -6,9 +6,12 @@
 import copy
 import json
 import math
+import os
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -127,6 +130,22 @@ class SequenceTest(unittest.TestCase):
             actions = s.tick(300, dict(GOOD, converters=(volts, 1.0)))
             self.assertEqual(len(actions), 4, volts)
             self.assertEqual(s.reason, "rail converters left its voltage window")
+
+    def test_without_a_model_file_the_supply_never_starts(self):
+        with mock.patch.dict(os.environ, {}, clear=True):
+            for path in (None, "no_such_power_model.json"):
+                s = pm.operating_sequencer(path)
+                s.request_on()
+                self.assertEqual((s.state, s.tick(0, {}), s.enabled), (pm.OFF, [], ()))
+
+    def test_the_rails_of_a_unit_come_from_the_named_file(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "model.json"
+            path.write_text(json.dumps(RAW), encoding="utf-8")
+            with mock.patch.dict(os.environ, {pm.MODEL_VARIABLE: str(path)}):
+                s = pm.operating_sequencer()
+            s.request_on()
+            self.assertEqual(s.tick(0, {}), [("enable", "clocks")])
 
     def test_just_inside_the_window_is_good(self):
         s = powered()
