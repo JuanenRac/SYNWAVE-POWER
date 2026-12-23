@@ -6,17 +6,20 @@
 """Model of the power-up order and the limits of the supply rails.
 
 A host model, not a design: the order, the windows and the limits come from data/sequence_model.json and none of them is an approved value; the rail
-map itself is still open. The sequencer only returns what it would command; it drives nothing. Any rail that leaves its window, goes over its current
-limit or stops reporting makes the whole supply fall to a latched fault that switches every rail off, last one first.
+map itself is still open. The sequencer only returns what it would command; it drives nothing. Any rail that goes over its current limit or over its voltage window,
+leaves its window once up or stops reporting makes the whole supply fall to a latched fault that switches every rail off, last one first.
 """
 from __future__ import annotations
 
 import json
 import math
+import os
 from dataclasses import dataclass
 from pathlib import Path
 
 DEFAULT_CONFIG = Path(__file__).resolve().parent.parent / "data" / "sequence_model.json"
+# The rails of a unit: a file of the same shape, kept outside the repository.
+MODEL_VARIABLE = "SYNWAVE_POWER_MODEL"
 
 OFF, STARTING, ON, FAULT = "off", "starting", "on", "fault"
 
@@ -73,12 +76,23 @@ def load_config(path: Path = DEFAULT_CONFIG) -> Config:
     return parse_config(json.loads(Path(path).read_text(encoding="utf-8")))
 
 
+def operating_sequencer(path: str | Path | None = None) -> Sequencer:
+    """The sequencer with the rails of this unit, from `path` or the file named by SYNWAVE_POWER_MODEL.
+
+    Without a file it never starts. A file that is there but wrong raises ValueError.
+    """
+    path = path or os.environ.get(MODEL_VARIABLE)
+    if not path or not Path(path).is_file():
+        return Sequencer(None)
+    return Sequencer(load_config(Path(path)))
+
+
 Reading = tuple[float, float]  # volts, amps
 Action = tuple[str, str]  # ("enable" | "disable", rail)
 
 
 class Sequencer:
-    def __init__(self, config: Config):
+    def __init__(self, config: Config | None):
         self.config = config
         self.state = OFF
         self.reason = ""
@@ -91,8 +105,8 @@ class Sequencer:
         return tuple(self._enabled)
 
     def request_on(self) -> None:
-        """Start the power-up. Ignored unless the supply is off; a fault needs reset() first."""
-        if self.state == OFF:
+        """Start the power-up. Ignored without a model or unless the supply is off; a fault needs reset() first."""
+        if self.state == OFF and self.config is not None:
             self.state = STARTING
 
     def request_off(self) -> list[Action]:
@@ -119,14 +133,16 @@ class Sequencer:
         return self._disable_all()
 
     def _check(self, rail: Rail, reading: Reading | None) -> str:
-        """'good', 'bad' or 'waiting' for a rail that has been enabled."""
+        """'good', 'over current', 'over voltage' or 'waiting' for a rail that has been enabled."""
         if reading is None or any(math.isnan(v) for v in reading):
             return "waiting"
         volts, amps = reading
         low, high = rail.window_v
         if amps > rail.current_limit_a:
-            return "bad"
-        return "good" if low <= volts <= high else "waiting"
+            return "over current"
+        if volts > high:
+            return "over voltage"
+        return "good" if low <= volts else "waiting"
 
     def tick(self, now_ms: int, readings: dict[str, Reading | None]) -> list[Action]:
         """Advance the model to now_ms with the latest reading of every rail; returns the commands it would issue."""
@@ -147,8 +163,10 @@ class Sequencer:
                 continue
             if rail.name in self._enabled:
                 verdict = self._check(rail, readings.get(rail.name))
-                if verdict == "bad":
+                if verdict == "over current":
                     return self._fault(f"rail {rail.name} is over its current limit")
+                if verdict == "over voltage":
+                    return self._fault(f"rail {rail.name} is over its voltage window")
                 if verdict == "good":
                     self._good_at[rail.name] = now_ms
                 elif now_ms - self._enabled_at[rail.name] > rail.timeout_ms:
