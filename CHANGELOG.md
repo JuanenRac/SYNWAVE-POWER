@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.1] - DC input and power-up models
+
+- Repository skeleton: Design folders and a rail map with every value to be decided; test.
+
 ### Added
 
 - Host models of the DC input of a unit (`tools/supply_input.py`: start and stop thresholds with a gap, a hold time, a latched over-voltage) and of the supply of the power amplifier (`tools/pa_supply.py`: on only by order with the interlock closed, latched on any doubt, never back on its own). The limits of a unit are read from a private file (`SYNWAVE_SUPPLY_MODEL`); `data/supply_model.json` holds invented examples. Simulation only, with tests.
@@ -24,7 +28,3 @@ All notable changes to this project are documented here.
 - The name and e-mail of the author are now in the file headers and in an author section of the README in the eight languages.
 - README (eight languages): SYNWAVE-UPDATER added to the related repositories.
 - The workflows use the newer pinned versions of the actions they call.
-
-## [0.0.1]
-
-- Repository skeleton: Design folders and a rail map with every value to be decided; test.
