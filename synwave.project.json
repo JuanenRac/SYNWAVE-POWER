@@ -18,5 +18,5 @@
   "parent": "SYNWAVE-CORE",
   "native_version": "0.0.1",
   "build": "python -m unittest discover -s tests",
-  "notes": "Repository skeleton. Design folders and a rail map with every value to be decided; test. Nothing has run on SYNWAVE hardware."
+  "notes": "Rail map with values to be decided and host models of the power-up order, DC input and amplifier supply supervision; design folders are empty. Nothing has run on SYNWAVE hardware."
 }
