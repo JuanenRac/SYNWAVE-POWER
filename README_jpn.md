@@ -45,7 +45,7 @@ CERN-OHL-S-2.0 - see LICENSE
 | 技術構成 | KiCad, Python |
 | 対象 | 電源と電源系統 |
 | ライセンス | CERN-OHL-S-2.0 |
-| テスト | 65 (`unittest`) |
+| テスト | 74 (`unittest`) |
 
 ## 📡 これは何か
 

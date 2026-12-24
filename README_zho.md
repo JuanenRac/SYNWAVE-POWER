@@ -45,7 +45,7 @@ CERN-OHL-S-2.0 - see LICENSE
 | 技术栈 | KiCad, Python |
 | 目标环境 | 电源与电源轨 |
 | 许可证 | CERN-OHL-S-2.0 |
-| 测试 | 65 (`unittest`) |
+| 测试 | 74 (`unittest`) |
 
 ## 📡 项目简介
 
