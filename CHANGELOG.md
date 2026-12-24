@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Host model of switching loads off when power runs short (`tools/load_shed.py`): the service USB first and the front colour LEDs after, back one at a time in reverse, never the reference outputs; thresholds from a private file, the ones in `data/` are invented. It switches nothing.
 - The project manifest and the texts of the README files (eight languages) describe what the repository does today in place of calling it a skeleton.
 - README (eight languages): the quick facts give the number of automated tests. The list of repositories includes SYNWAVE-IOS.
 

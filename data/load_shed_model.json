@@ -1,0 +1,5 @@
+{
+  "model": "host model of switching loads off when power runs short; the values are invented examples and are not those of any unit; the limits of a unit are read from a private file",
+  "load_shed": {"start_below_v": 19.0, "start_below_ms": 300, "start_above_load": 0.9, "start_load_ms": 1200, "copy_wait_ms": 700,
+                "next_step_ms": 900, "restore_above_v": 20.0, "restore_below_load": 0.6, "restore_hold_ms": 2500}
+}
