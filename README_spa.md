@@ -45,7 +45,7 @@ CERN-OHL-S-2.0 - see LICENSE
 | Tecnología | KiCad, Python |
 | Destino | Fuentes y raíles de alimentación |
 | Licencia | CERN-OHL-S-2.0 |
-| Pruebas | 65 (`unittest`) |
+| Pruebas | 74 (`unittest`) |
 
 ## 📡 Qué es
 

@@ -45,7 +45,7 @@ CERN-OHL-S-2.0 - see LICENSE
 | Stack | KiCad, Python |
 | Target | Power supplies and rails |
 | License | CERN-OHL-S-2.0 |
-| Tests | 65 (`unittest`) |
+| Tests | 74 (`unittest`) |
 
 ## 📡 What it is
 
