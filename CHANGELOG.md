@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.2] - Load shedding model and up to date project information
+
 - README (eight languages) and architecture page: what the repository does today and the current number of automated tests.
 - CI: a push starts the workflow only on `main`, so a pull request is checked once.
 - Project manifest: `evidence` is now `simulator`, from `tests/test_power_model.py` and `tests/test_supply.py` (the models of the power-up and of the supply supervision fed with simulated values, `unittest`). The maturity does not change; nothing has run on hardware.
