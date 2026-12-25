@@ -65,6 +65,8 @@ Serve a placa de suporte e os amplificadores. O mapa de linhas de alimentação 
 
 Pastas de desenho vazias, um mapa de linhas com todos os valores por decidir e um teste que o garante, mais um modelo no computador da ordem de arranque e dos limites das linhas, com valores provisórios e testes. Os limites de uma unidade real são lidos de um ficheiro privado; sem ele, o modelo não permite potência. Há ainda modelos no computador da janela de entrada em contínua e da vigilância da alimentação do amplificador, com valores de exemplo inventados.
 
+Um modelo no computador desliga também cargas quando falta potência (`tools/load_shed.py`); não comuta nada real e os seus limiares são inventados.
+
 ## 📊 Estado do projeto
 
 | Item | Estado |

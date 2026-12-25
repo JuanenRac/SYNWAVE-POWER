@@ -65,6 +65,8 @@ Er versorgt Trägerplatine und Verstärker. Der Schienenplan steht noch nicht fe
 
 Leere Entwurfsordner, ein Schienenplan mit ausschließlich offenen Werten und ein Test, der das sicherstellt, dazu ein Rechnermodell von Einschaltreihenfolge und Schienengrenzen mit Platzhalterwerten und Tests. Die Grenzwerte eines echten Geräts werden aus einer privaten Datei gelesen; ohne sie erlaubt das Modell keine Leistung. Dazu kommen Rechnermodelle des Gleichspannungs-Eingangsfensters und der Überwachung der Verstärkerversorgung, mit erfundenen Beispielwerten.
 
+Ein Rechnermodell schaltet außerdem Verbraucher ab, wenn die Leistung knapp wird (`tools/load_shed.py`); es schaltet nichts Reales, und seine Schwellen sind erfunden.
+
 ## 📊 Projektstatus
 
 | Punkt | Stand |

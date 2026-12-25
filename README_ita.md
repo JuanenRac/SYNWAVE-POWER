@@ -65,6 +65,8 @@ Serve la scheda carrier e gli amplificatori. La mappa delle linee non è fissata
 
 Cartelle di progetto vuote, una mappa delle linee con tutti i valori da decidere e un test che lo verifica, più un modello su computer della sequenza di accensione e dei limiti delle linee con valori provvisori e test. I limiti di un'unità reale si leggono da un file privato; senza di esso il modello non consente potenza. Ci sono inoltre modelli su computer della finestra di ingresso in continua e della sorveglianza dell'alimentazione dell'amplificatore, con valori di esempio inventati.
 
+Un modello su computer scollega anche dei carichi quando la potenza scarseggia (`tools/load_shed.py`); non commuta nulla di reale e le sue soglie sono inventate.
+
 ## 📊 Stato del progetto
 
 | Voce | Stato |

@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- README (eight languages) and architecture page: what the repository does today and the current number of automated tests.
+- CI: a push starts the workflow only on `main`, so a pull request is checked once.
 - Project manifest: `evidence` is now `simulator`, from `tests/test_power_model.py` and `tests/test_supply.py` (the models of the power-up and of the supply supervision fed with simulated values, `unittest`). The maturity does not change; nothing has run on hardware.
 - README (eight languages): the number of automated tests of the CI.
 - Host model of switching loads off when power runs short (`tools/load_shed.py`): the service USB first and the front colour LEDs after, back one at a time in reverse, never the reference outputs; thresholds from a private file, the ones in `data/` are invented. It switches nothing.
